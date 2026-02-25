@@ -1,0 +1,80 @@
+<div class="mt-4">
+    <h2>Subscription Management</h2>
+    <div class="card mb-4 mt-3">
+        <div class="card-body">
+            <h5 class="card-title">{{ isEditing ? 'Update Subscription' : 'Add New Subscription' }}</h5>
+            <form ng-submit="isEditing ? updateItem() : addItem()" class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">CUSTOMER</label>
+                    <select class="form-select" ng-model="newItem.user" ng-options="c.id as c.name for c in customers" required>
+                        <option value="">Select Customer</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">CATEGORY</label>
+                    <select class="form-select" ng-model="newItem.category" ng-options="cat.id as cat.name for cat in categories" required>
+                        <option value="">Select Category</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">PRODUCT</label>
+                    <select class="form-select" ng-model="newItem.product" ng-options="p.id as p.name for p in products" required>
+                        <option value="">Select Product</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">QUANTITY TYPE</label>
+                    <input type="text" class="form-control" ng-model="newItem.quantity_type" placeholder="e.g., 1 lit, 1/2 lit" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">START DATE</label>
+                    <input type="date" class="form-control" ng-model="newItem.start_date" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">END DATE</label>
+                    <input type="date" class="form-control" ng-model="newItem.end_date" required>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn" ng-class="isEditing ? 'btn-warning' : 'btn-success'">
+                        {{ isEditing ? 'Update Subscription' : 'Add Subscription' }}
+                    </button>
+                    <button type="button" class="btn btn-secondary" ng-if="isEditing" ng-click="cancelEdit()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="card p-3">
+        <h5 class="mb-3">Subscription List</h5>
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>USER</th>
+                    <th>CATEGORY</th>
+                    <th>PRODUCT</th>
+                    <th>QTY TYPE</th>
+                    <th>START DATE</th>
+                    <th>END DATE</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in items">
+                    <td>{{item.user_name || item.user}}</td>
+                    <td>{{item.category_name || item.category}}</td>
+                    <td>{{item.product_name || item.product}}</td>
+                    <td>{{item.quantity_type}}</td>
+                    <td>{{item.start_date | date}}</td>
+                    <td>{{item.end_date | date}}</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm" ng-click="editItem(item)">Edit</button>
+                        <button class="btn btn-danger btn-sm" ng-click="deleteItem(item.id)">Delete</button>
+                    </td>
+                </tr>
+                <tr ng-if="items.length === 0">
+                    <td colspan="5" class="text-center text-muted">No subscriptions found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
